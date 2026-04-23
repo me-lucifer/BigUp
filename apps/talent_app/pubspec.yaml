@@ -1,0 +1,27 @@
+name: talent_app
+description: "BigUp V3 — Talent Mobile App (Clickable Prototype)"
+publish_to: 'none'
+version: 3.0.0+1
+
+environment:
+  sdk: ^3.10.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared:
+    path: ../../packages/shared
+  go_router: ^14.8.0
+  provider: ^6.1.0
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/

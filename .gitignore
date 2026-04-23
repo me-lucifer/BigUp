@@ -1,0 +1,49 @@
+# BMAD planning tools — not part of the deliverable
+_bmad/
+_bmad-output/
+
+# Flutter/Dart build artifacts
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+
+# Android
+**/android/.gradle
+**/android/local.properties
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/gradle/wrapper/
+
+# iOS
+**/ios/.symlinks
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Pods/
+**/ios/.generated/
+**/ios/Flutter/App.framework
+**/ios/Flutter/FlutterPluginRegistrant/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
+
+# macOS
+**/macos/Flutter/GeneratedPluginRegistrant.swift
+
+# IDE
+.idea/
+.vscode/
+*.suo
+*.user
+
+# Dart/Flutter generated
+*.g.dart
+*.freezed.dart
+coverage/
+doc/api/
+
+# Environment / secrets
+.env
+.env.*
