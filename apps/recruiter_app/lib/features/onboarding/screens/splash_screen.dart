@@ -35,9 +35,7 @@ class _SplashScreenState extends State<SplashScreen> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: AppGradients.headerGradient,
-        ),
+        decoration: const BoxDecoration(gradient: AppGradients.headerGradient),
         child: Stack(
           children: [
             // Decorative blobs
@@ -83,10 +81,11 @@ class _SplashScreenState extends State<SplashScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
-                    Icons.close,
-                    color: AppColors.accentGold,
-                    size: 56,
+                  Image.asset(
+                    'assets/icons/app_icon.png',
+                    package: 'shared',
+                    width: 80,
+                    height: 80,
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(

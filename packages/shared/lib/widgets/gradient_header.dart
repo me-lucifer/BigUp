@@ -112,7 +112,7 @@ class HeaderLogoRow extends StatelessWidget {
         // Big-Up logo text (placeholder — replace with actual logo asset)
         Row(
           children: [
-            Icon(Icons.close, color: AppColors.accentGold, size: 20),
+            Image.asset('assets/icons/app_icon.png', package: 'shared', width: 20, height: 20),
             const SizedBox(width: 4),
             Text(
               'Big-Up',

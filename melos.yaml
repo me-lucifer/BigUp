@@ -1,0 +1,52 @@
+name: bigup_workspace
+
+packages:
+  - "apps/**"
+  - "packages/**"
+
+command:
+  bootstrap:
+    # It seems so there is an issue where Melos uses `pub get` which can be slow.
+    # Often, usePubspecOverrides is used for local path linking.
+    usePubspecOverrides: true
+
+scripts:
+  analyze:
+    run: melos exec -c 1 -- "dart analyze . --fatal-infos"
+    description: Run Dart analyzer in all packages.
+
+  format:
+    run: melos exec -c 1 -- "dart format ."
+    description: Format Dart code for all packages.
+
+  test:
+    run: melos exec -c 1 --dir-exists="test" -- "flutter test"
+    description: Run Flutter tests for all packages that have a test directory.
+
+  clean:
+    run: melos exec -c 1 -- "flutter clean"
+    description: Clean build artifacts for all packages.
+
+  build_runner:
+    run: melos exec -c 1 --depends-on="build_runner" -- "dart run build_runner build --delete-conflicting-outputs"
+    description: Run build_runner for all packages that depend on it.
+
+  update:
+    run: melos exec -c 1 -- "flutter pub upgrade"
+    description: Upgrade all dependencies in all packages.
+
+  generate_icons:
+    run: melos exec -c 1 --depends-on="flutter_launcher_icons" -- "dart run flutter_launcher_icons"
+    description: Generate app launcher icons for all apps.
+
+  generate_splash:
+    run: melos exec -c 1 --depends-on="flutter_native_splash" -- "dart run flutter_native_splash:create"
+    description: Generate native splash screens for all apps.
+
+  run_talent:
+    run: melos exec -c 1 --scope="talent_app" -- "flutter run"
+    description: Run the Talent App on an attached device/emulator.
+
+  run_recruiter:
+    run: melos exec -c 1 --scope="recruiter_app" -- "flutter run"
+    description: Run the Recruiter App on an attached device/emulator.

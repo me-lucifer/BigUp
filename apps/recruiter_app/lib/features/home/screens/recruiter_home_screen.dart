@@ -9,10 +9,11 @@ library;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared/shared.dart';
-import '../../../features/talent_search/screens/talent_search_screen.dart';
-import '../../../features/messages/screens/recruiter_messages_list_screen.dart';
+
 import '../../../features/favorites/screens/favorites_screen.dart';
+import '../../../features/messages/screens/recruiter_messages_list_screen.dart';
 import '../../../features/settings/screens/recruiter_settings_screen.dart';
+import '../../../features/talent_search/screens/talent_search_screen.dart';
 
 class RecruiterHomeScreen extends StatefulWidget {
   const RecruiterHomeScreen({super.key});
@@ -62,7 +63,10 @@ class _RecruiterHomeScreenState extends State<RecruiterHomeScreen> {
     // TODO(backend): Fetch from recruiterRepository.getDashboard()
     final recruiter = MockData.currentRecruiter;
     final topTalents = MockData.talentProfiles.take(5).toList();
-    final activeJobs = MockData.jobs.where((j) => j.status == ListingStatus.active).take(3).toList();
+    final activeJobs = MockData.jobs
+        .where((j) => j.status == ListingStatus.active)
+        .take(3)
+        .toList();
 
     return SingleChildScrollView(
       child: Column(
@@ -74,7 +78,8 @@ class _RecruiterHomeScreenState extends State<RecruiterHomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 HeaderLogoRow(
-                  onNotificationTap: () => context.push(RecruiterRoutes.notifications),
+                  onNotificationTap: () =>
+                      context.push(RecruiterRoutes.notifications),
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 Row(
@@ -91,14 +96,18 @@ class _RecruiterHomeScreenState extends State<RecruiterHomeScreen> {
                         children: [
                           Text(
                             recruiter.name,
-                            style: AppTypography.titleLarge.copyWith(color: Colors.white),
+                            style: AppTypography.titleLarge.copyWith(
+                              color: Colors.white,
+                            ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                           const SizedBox(height: 2),
                           Text(
                             recruiter.companyName,
-                            style: AppTypography.bodyMedium.copyWith(color: AppColors.textOnDark70),
+                            style: AppTypography.bodyMedium.copyWith(
+                              color: AppColors.textOnDark70,
+                            ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -177,10 +186,17 @@ class _RecruiterHomeScreenState extends State<RecruiterHomeScreen> {
               itemBuilder: (context, index) {
                 final talent = topTalents[index];
                 return Padding(
-                  padding: EdgeInsets.only(right: index < topTalents.length - 1 ? AppSpacing.sm : 0),
+                  padding: EdgeInsets.only(
+                    right: index < topTalents.length - 1 ? AppSpacing.sm : 0,
+                  ),
                   child: _TalentMiniCard(
                     talent: talent,
-                    onTap: () => context.push(RecruiterRoutes.talentProfile.replaceAll(':id', talent.id)),
+                    onTap: () => context.push(
+                      RecruiterRoutes.talentProfile.replaceAll(
+                        ':id',
+                        talent.id,
+                      ),
+                    ),
                   ),
                 );
               },
@@ -205,20 +221,30 @@ class _RecruiterHomeScreenState extends State<RecruiterHomeScreen> {
                     children: [
                       OpportunityCard(
                         job: job,
-                        onTap: () => context.push(RecruiterRoutes.listingDetail.replaceAll(':id', job.id)),
+                        onTap: () => context.push(
+                          RecruiterRoutes.listingDetail.replaceAll(
+                            ':id',
+                            job.id,
+                          ),
+                        ),
                       ),
                       Positioned(
                         top: AppSpacing.sm,
                         right: AppSpacing.sm,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.xs,
+                            vertical: 2,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.accentGreen,
                             borderRadius: AppSpacing.borderRadiusBadge,
                           ),
                           child: Text(
                             '${job.applicantCount}', // l10n: applicant_count
-                            style: AppTypography.labelSmall.copyWith(color: Colors.white),
+                            style: AppTypography.labelSmall.copyWith(
+                              color: Colors.white,
+                            ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -282,12 +308,22 @@ class _TalentMiniCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surfaceWhite,
           borderRadius: AppSpacing.borderRadiusCard,
-          boxShadow: [BoxShadow(color: AppColors.shadow, blurRadius: 8, offset: const Offset(0, 2))],
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.shadow,
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            UserAvatar(name: talent.name, photoUrl: talent.photoUrl, radius: 24),
+            UserAvatar(
+              name: talent.name,
+              photoUrl: talent.photoUrl,
+              radius: 24,
+            ),
             const SizedBox(height: AppSpacing.xs),
             Text(
               talent.name,
@@ -297,7 +333,9 @@ class _TalentMiniCard extends StatelessWidget {
             ),
             Text(
               talent.title,
-              style: AppTypography.bodySmall.copyWith(color: AppColors.textSecondary),
+              style: AppTypography.bodySmall.copyWith(
+                color: AppColors.textSecondary,
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -308,14 +346,20 @@ class _TalentMiniCard extends StatelessWidget {
               spacing: 2,
               children: talent.skills.take(2).map((s) {
                 return Container(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xs,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: s.color.withValues(alpha: 0.15),
                     borderRadius: AppSpacing.borderRadiusBadge,
                   ),
                   child: Text(
                     s.name,
-                    style: AppTypography.labelSmall.copyWith(color: s.color, fontSize: 9),
+                    style: AppTypography.labelSmall.copyWith(
+                      color: s.color,
+                      fontSize: 9,
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -334,7 +378,11 @@ class _QuickActionCard extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
 
-  const _QuickActionCard({required this.icon, required this.label, required this.onTap});
+  const _QuickActionCard({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -345,7 +393,13 @@ class _QuickActionCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surfaceWhite,
           borderRadius: AppSpacing.borderRadiusCard,
-          boxShadow: [BoxShadow(color: AppColors.shadow, blurRadius: 8, offset: const Offset(0, 2))],
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.shadow,
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         child: Column(
           children: [
@@ -353,7 +407,9 @@ class _QuickActionCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.xs),
             Text(
               label,
-              style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w600),
+              style: AppTypography.bodySmall.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,

@@ -19,9 +19,23 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.13.1
+  flutter_native_splash: ^2.4.0
 
 flutter:
   uses-material-design: true
   assets:
     - assets/images/
     - assets/icons/
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "../../packages/shared/assets/icons/app_icon.png"
+
+flutter_native_splash:
+  color: "#ffffff" # Update with your app's primary background color
+  image: "../../packages/shared/assets/icons/app_icon.png"
+  android_12:
+    image: "../../packages/shared/assets/icons/app_icon.png"
+    icon_background_color: "#ffffff"

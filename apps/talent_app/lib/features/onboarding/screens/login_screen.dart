@@ -44,7 +44,12 @@ class _LoginScreenState extends State<LoginScreen> {
               Center(
                 child: Column(
                   children: [
-                    const Icon(Icons.close, color: AppColors.accentGold, size: 36),
+                    Image.asset(
+                      'assets/icons/app_icon.png',
+                      package: 'shared',
+                      width: 60,
+                      height: 60,
+                    ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
                       'Big-Up',
@@ -71,7 +76,10 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: AppSpacing.xl),
 
               // Email field
-              Text('Email', style: AppTypography.titleSmall), // l10n: label_email
+              Text(
+                'Email',
+                style: AppTypography.titleSmall,
+              ), // l10n: label_email
               const SizedBox(height: AppSpacing.sm),
               TextField(
                 controller: _emailController,
@@ -85,7 +93,10 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: AppSpacing.md),
 
               // Password field
-              Text('Password', style: AppTypography.titleSmall), // l10n: label_password
+              Text(
+                'Password',
+                style: AppTypography.titleSmall,
+              ), // l10n: label_password
               const SizedBox(height: AppSpacing.sm),
               TextField(
                 controller: _passwordController,
@@ -95,9 +106,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   prefixIcon: const Icon(Icons.lock_outline),
                   suffixIcon: IconButton(
                     icon: Icon(
-                      _obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                      _obscurePassword
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
                     ),
-                    onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                    onPressed: () =>
+                        setState(() => _obscurePassword = !_obscurePassword),
                   ),
                 ),
               ),
@@ -197,7 +211,11 @@ class _BiometricButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.fingerprint, color: AppColors.primaryLight, size: 24),
+            const Icon(
+              Icons.fingerprint,
+              color: AppColors.primaryLight,
+              size: 24,
+            ),
             const SizedBox(width: AppSpacing.sm),
             Text(
               'Sign in with Biometrics', // l10n: btn_biometric

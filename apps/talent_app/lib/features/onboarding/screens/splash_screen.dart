@@ -84,10 +84,11 @@ class _SplashScreenState extends State<SplashScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   // Big-Up X logo placeholder
-                  const Icon(
-                    Icons.close,
-                    color: AppColors.accentGold,
-                    size: 56,
+                  Image.asset(
+                    'assets/icons/app_icon.png',
+                    package: 'shared',
+                    width: 80,
+                    height: 80,
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(

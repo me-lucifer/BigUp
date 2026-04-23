@@ -43,43 +43,47 @@ flutter doctor
 
 ---
 
-## Setup
+## Workspace Management (Melos)
 
-Run these commands from the project root in order:
+This monorepo uses [Melos](https://melos.invertase.dev/) to manage dependencies and run commands across all packages simultaneously.
 
+### Setup
+
+First, install Melos globally if you haven't already:
 ```bash
-# 1. Install shared package dependencies
-cd packages/shared
-flutter pub get
+dart pub global activate melos
+```
 
-# 2. Install Talent app dependencies
-cd ../../apps/talent_app
-flutter pub get
-
-# 3. Install Recruiter app dependencies
-cd ../recruiter_app
-flutter pub get
+Then, from the **project root**, link all packages and fetch dependencies in one go:
+```bash
+melos bootstrap
+# or simply
+melos bs
 ```
 
 ---
 
 ## Running the Apps
 
+You can run the apps directly from your IDE (e.g., VS Code or Android Studio), or use the custom Melos scripts from the project root:
+
 ```bash
 # Run Talent app
-cd apps/talent_app
-flutter run
+melos run run_talent
 
 # Run Recruiter app
-cd apps/recruiter_app
-flutter run
+melos run run_recruiter
 ```
 
-To run on a specific device:
-```bash
-flutter devices          # list connected devices
-flutter run -d <device-id>
-```
+### Other Helpful Melos Scripts
+
+We've configured several handy scripts in `melos.yaml` to boost your productivity. Run these from the project root:
+
+- `melos run format` — Format all Dart code.
+- `melos run analyze` — Run the Dart analyzer across the workspace.
+- `melos run generate_icons` — Generates app launcher icons from `shared/assets/icons`.
+- `melos run generate_splash` — Generates native splash screens from `shared/assets/icons`.
+- `melos run clean` — Cleans build artifacts for all packages.
 
 ---
 

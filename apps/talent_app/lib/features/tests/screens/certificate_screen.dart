@@ -63,7 +63,7 @@ class CertificateScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.close, color: AppColors.accentGold, size: 24),
+                      Image.asset('assets/icons/app_icon.png', package: 'shared', width: 24, height: 24),
                       const SizedBox(width: AppSpacing.xs),
                       Text(
                         'Big-Up',

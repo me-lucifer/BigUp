@@ -22,9 +22,21 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
 
   // Mock comments inline
   final _comments = [
-    _CommentData(author: 'Moussa Diallo', timeAgo: '1h ago', text: 'Congratulations! Well deserved! 👏'),
-    _CommentData(author: 'Fatoumata Bamba', timeAgo: '2h ago', text: 'Amazing achievement! What study resources did you use?'),
-    _CommentData(author: 'Kofi Mensah', timeAgo: '3h ago', text: 'Inspiring! I\'m working towards mine too.'),
+    _CommentData(
+      author: 'Moussa Diallo',
+      timeAgo: '1h ago',
+      text: 'Congratulations! Well deserved! 👏',
+    ),
+    _CommentData(
+      author: 'Fatoumata Bamba',
+      timeAgo: '2h ago',
+      text: 'Amazing achievement! What study resources did you use?',
+    ),
+    _CommentData(
+      author: 'Kofi Mensah',
+      timeAgo: '3h ago',
+      text: 'Inspiring! I\'m working towards mine too.',
+    ),
   ];
 
   @override
@@ -38,7 +50,10 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
     if (text.isEmpty) return;
     // TODO(backend): Post comment via communityRepository.addComment()
     setState(() {
-      _comments.insert(0, _CommentData(author: 'Aya Koné', timeAgo: 'Just now', text: text));
+      _comments.insert(
+        0,
+        _CommentData(author: 'Aya Koné', timeAgo: 'Just now', text: text),
+      );
       _commentController.clear();
     });
   }
@@ -54,7 +69,10 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
           icon: const Icon(Icons.arrow_back, color: AppColors.textPrimary),
           onPressed: () => context.pop(),
         ),
-        title: Text('Post', style: AppTypography.titleMedium), // l10n: post_title
+        title: Text(
+          'Post',
+          style: AppTypography.titleMedium,
+        ), // l10n: post_title
       ),
       body: Column(
         children: [
@@ -68,7 +86,13 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
                   decoration: BoxDecoration(
                     color: AppColors.surfaceWhite,
                     borderRadius: AppSpacing.borderRadiusCard,
-                    boxShadow: [BoxShadow(color: AppColors.shadow, blurRadius: 8, offset: const Offset(0, 2))],
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.shadow,
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,12 +105,21 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Aya Koné', style: AppTypography.titleSmall),
-                                Text('Graphiste UI/UX · 2h ago', style: AppTypography.bodySmall),
+                                Text(
+                                  'Aya Koné',
+                                  style: AppTypography.titleSmall,
+                                ),
+                                Text(
+                                  'Graphiste UI/UX · 2h ago',
+                                  style: AppTypography.bodySmall,
+                                ),
                               ],
                             ),
                           ),
-                          const Icon(Icons.more_horiz, color: AppColors.textSecondary),
+                          const Icon(
+                            Icons.more_horiz,
+                            color: AppColors.textSecondary,
+                          ),
                         ],
                       ),
                       const SizedBox(height: AppSpacing.md),
@@ -96,14 +129,19 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
                       ),
                       const SizedBox(height: AppSpacing.md),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.sm,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.primaryLight.withValues(alpha: 0.1),
                           borderRadius: AppSpacing.borderRadiusBadge,
                         ),
                         child: Text(
                           '#Design Graphique',
-                          style: AppTypography.labelSmall.copyWith(color: AppColors.primaryLight),
+                          style: AppTypography.labelSmall.copyWith(
+                            color: AppColors.primaryLight,
+                          ),
                         ),
                       ),
                       const SizedBox(height: AppSpacing.md),
@@ -117,17 +155,27 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  _liked ? Icons.favorite : Icons.favorite_border,
-                                  color: _liked ? AppColors.accentRed : AppColors.textSecondary,
+                                  _liked
+                                      ? Icons.favorite
+                                      : Icons.favorite_border,
+                                  color: _liked
+                                      ? AppColors.accentRed
+                                      : AppColors.textSecondary,
                                   size: 20,
                                 ),
                                 const SizedBox(width: AppSpacing.xs),
-                                Text('${47 + (_liked ? 1 : 0)} Likes', style: AppTypography.bodySmall),
+                                Text(
+                                  '${47 + (_liked ? 1 : 0)} Likes',
+                                  style: AppTypography.bodySmall,
+                                ),
                               ],
                             ),
                           ),
                           const SizedBox(width: AppSpacing.lg),
-                          Text('${_comments.length} Comments', style: AppTypography.bodySmall),
+                          Text(
+                            '${_comments.length} Comments',
+                            style: AppTypography.bodySmall,
+                          ),
                         ],
                       ),
                     ],
@@ -137,19 +185,27 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
                 const SizedBox(height: AppSpacing.lg),
 
                 // ── Comments ─────────────────────────────────────────
-                Text('Comments', style: AppTypography.titleMedium), // l10n: comments_title
+                Text(
+                  'Comments',
+                  style: AppTypography.titleMedium,
+                ), // l10n: comments_title
                 const SizedBox(height: AppSpacing.md),
-                ..._comments.map((c) => Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: _CommentTile(comment: c),
-                )),
+                ..._comments.map(
+                  (c) => Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                    child: _CommentTile(comment: c),
+                  ),
+                ),
               ],
             ),
           ),
 
           // ── Comment input ────────────────────────────────────────
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.sm,
+            ),
             decoration: const BoxDecoration(
               color: AppColors.surfaceWhite,
               border: Border(top: BorderSide(color: AppColors.divider)),
@@ -163,12 +219,19 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
                       controller: _commentController,
                       decoration: InputDecoration(
                         hintText: 'Write a comment...', // l10n: comment_hint
-                        hintStyle: AppTypography.bodyMedium.copyWith(color: AppColors.textHint),
+                        hintStyle: AppTypography.bodyMedium.copyWith(
+                          color: AppColors.textHint,
+                        ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
-                          borderSide: const BorderSide(color: AppColors.divider),
+                          borderSide: const BorderSide(
+                            color: AppColors.divider,
+                          ),
                         ),
-                        contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.md,
+                          vertical: AppSpacing.sm,
+                        ),
                         isDense: true,
                       ),
                     ),
@@ -183,7 +246,11 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
                         color: AppColors.primaryLight,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.send, color: AppColors.textOnDark, size: 18),
+                      child: const Icon(
+                        Icons.send,
+                        color: AppColors.textOnDark,
+                        size: 18,
+                      ),
                     ),
                   ),
                 ],
@@ -200,7 +267,11 @@ class _CommentData {
   final String author;
   final String timeAgo;
   final String text;
-  _CommentData({required this.author, required this.timeAgo, required this.text});
+  _CommentData({
+    required this.author,
+    required this.timeAgo,
+    required this.text,
+  });
 }
 
 class _CommentTile extends StatelessWidget {
@@ -220,20 +291,36 @@ class _CommentTile extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColors.surfaceWhite,
               borderRadius: AppSpacing.borderRadiusCard,
-              boxShadow: [BoxShadow(color: AppColors.shadow, blurRadius: 4, offset: const Offset(0, 1))],
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.shadow,
+                  blurRadius: 4,
+                  offset: const Offset(0, 1),
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
-                    Text(comment.author, style: AppTypography.titleSmall.copyWith(fontSize: 13)),
+                    Text(
+                      comment.author,
+                      style: AppTypography.titleSmall.copyWith(fontSize: 13),
+                    ),
                     const Spacer(),
                     Text(comment.timeAgo, style: AppTypography.bodySmall),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                Text(comment.text, style: AppTypography.bodySmall.copyWith(color: AppColors.textPrimary), maxLines: 3, overflow: TextOverflow.ellipsis),
+                Text(
+                  comment.text,
+                  style: AppTypography.bodySmall.copyWith(
+                    color: AppColors.textPrimary,
+                  ),
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ],
             ),
           ),
